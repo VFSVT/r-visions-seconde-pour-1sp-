@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiches de révision SVT — Seconde</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F7F5F0;
+    --surface: #FFFFFF;
+    --border: #E2DDD4;
+    --text: #1A1814;
+    --muted: #6B6760;
+    --accent: #2D5A27;
+    --accent2: #4A3B8C;
+    --accent3: #8C3B2A;
+    --accent4: #1A4A6B;
+    --accent5: #6B4A1A;
+    --pill-bg: #EEF2EE;
+    --pill-text: #2D5A27;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  /* TOP BAR */
+  header {
+    background: var(--text);
+    color: #F7F5F0;
+    padding: 2rem 2.5rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--text);
+  }
+  header .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #A8A49C;
+    margin-bottom: 4px;
+  }
+  header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 400;
+    color: #F7F5F0;
+  }
+  header h1 em { font-style: italic; color: #A8CCAC; }
+  .header-sub { font-size: 13px; color: #A8A49C; margin-top: 4px; }
+
+  /* NAV */
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  .tab {
+    padding: 1rem 1.25rem;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.01em;
+  }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--text); border-bottom-color: var(--text); }
+
+  /* LAYOUT */
+  main { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  .fiche { display: none; animation: fadeIn 0.25s ease; }
+  .fiche.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* FICHE HEADER */
+  .fiche-header {
+    border-radius: 12px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .fiche-header::after {
+    content: '';
+    position: absolute;
+    right: -20px; top: -20px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    opacity: 0.08;
+    background: currentColor;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+  .fiche-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .fiche-sub { font-size: 13px; color: var(--muted); }
+
+  /* SECTIONS */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem; }
+  @media (max-width: 600px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+  }
+  .card-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .notion {
+    font-size: 14px;
+    color: var(--text);
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.55;
+  }
+  .notion:last-child { border-bottom: none; padding-bottom: 0; }
+  .notion strong { color: var(--text); font-weight: 600; }
+
+  /* ALERTS */
+  .alert {
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 13px;
+    margin-bottom: 1rem;
+    border-left: 3px solid;
+    line-height: 1.5;
+  }
+  .alert-info { background: #EEF4FB; color: #1A4A6B; border-color: #1A4A6B; }
+  .alert-success { background: #EEF3EE; color: #2D5A27; border-color: #2D5A27; }
+  .alert-warning { background: #FBF3EE; color: #6B4A1A; border-color: #6B4A1A; }
+  .alert-purple { background: #F0EEF8; color: #4A3B8C; border-color: #4A3B8C; }
+
+  /* TAGS */
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid;
+  }
+  .tag-green { background: #EEF3EE; color: #2D5A27; border-color: #C4D9C2; }
+  .tag-purple { background: #F0EEF8; color: #4A3B8C; border-color: #C8C3E0; }
+  .tag-red { background: #F8EEEE; color: #8C3B2A; border-color: #E0C3BB; }
+  .tag-blue { background: #EEF4FB; color: #1A4A6B; border-color: #B8CDE0; }
+  .tag-amber { background: #FBF3EE; color: #6B4A1A; border-color: #E0D0BB; }
+
+  /* PONT TABLE */
+  .pont-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+  .pont-header {
+    padding: 0.875rem 1.25rem;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pont-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--border);
+  }
+  @media (max-width: 500px) { .pont-body { grid-template-columns: 1fr; } }
+  .pont-col { padding: 1rem 1.25rem; }
+  .pont-col:first-child { border-right: 1px solid var(--border); }
+  .pont-col-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .pont-item {
+    font-size: 13px;
+    color: var(--text);
+    padding: 4px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .pont-item:last-child { border-bottom: none; }
+  .pont-item::before { content: '→'; font-size: 11px; color: var(--muted); flex-shrink: 0; }
+
+  /* MINI CARDS (3-col) */
+  .mini-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.875rem;
+    text-align: center;
+  }
+  .mini-card-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .mini-card-sub { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+
+  /* PRINT */
+  @media print {
+    header { position: static; }
+    nav { display: none; }
+    .fiche { display: block !important; page-break-before: always; }
+    .fiche:first-child { page-break-before: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Programme officiel · Bulletin officiel 2019</div>
+  <h1>Fiches de révision <em>SVT</em> — Seconde</h1>
+  <div class="header-sub">Prérequis essentiels pour la spécialité SVT en Première · 6 fiches + tableau de correspondance</div>
+</header>
+
+<nav>
+  <button class="tab active" onclick="showFiche('cellule', this)">🔬 La cellule</button>
+  <button class="tab" onclick="showFiche('metabolisme', this)">⚡ Métabolisme</button>
+  <button class="tab" onclick="showFiche('biodiversite', this)">🌿 Biodiversité</button>
+  <button class="tab" onclick="showFiche('genetique', this)">🧬 Génétique</button>
+  <button class="tab" onclick="showFiche('geologie', this)">⛰️ Géologie & Sols</button>
+  <button class="tab" onclick="showFiche('corps', this)">🫀 Corps humain</button>
+  <button class="tab" onclick="showFiche('pont', this)">→ Pont vers la 1ère</button>
+</nav>
+
+<main>
+
+<!-- ===== FICHE 1 : CELLULE ===== -->
+<div class="fiche active" id="fiche-cellule">
+  <div class="fiche-header" style="background:#EEF3EE; color:#2D5A27;">
+    <div class="badge" style="background:#2D5A27; color:#EEF3EE;">Thème 1 · Biologie cellulaire</div>
+    <div class="fiche-title" style="color:#1A3316;">L'organisme pluricellulaire :<br>un ensemble de cellules spécialisées</div>
+    <div class="fiche-sub">Socle fondamental pour la génétique, la méiose et l'immunologie en Première</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">🔬 La cellule eucaryote</div>
+      <div class="notion"><strong>Cellule eucaryote</strong> : possède un noyau délimité par une membrane nucléaire contenant l'ADN</div>
+      <div class="notion"><strong>Membrane plasmique</strong> : enveloppe la cellule, contrôle les échanges</div>
+      <div class="notion"><strong>Mitochondries</strong> : produisent l'énergie (respiration cellulaire) — présentes dans toutes les cellules</div>
+      <div class="notion"><strong>Chloroplastes</strong> : réalisent la photosynthèse — présents uniquement dans les cellules végétales</div>
+      <div class="notion"><strong>Ribosomes</strong> : assurent la synthèse des protéines</div>
+      <div class="notion"><strong>Vacuole</strong> : grande cavité de stockage (cellules végétales surtout)</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🧩 Spécialisation cellulaire</div>
+      <div class="notion"><strong>Différenciation</strong> : processus par lequel une cellule acquiert une structure et une fonction particulière</div>
+      <div class="notion">Toutes les cellules d'un individu partagent le <strong>même génome</strong></div>
+      <div class="notion">La spécialisation résulte de <strong>l'expression différentielle des gènes</strong> : certains gènes sont activés, d'autres sont éteints</div>
+      <div class="notion"><strong>Cellules souches</strong> : non différenciées, capables de donner différents types cellulaires</div>
+      <div class="notion"><strong>Tissu</strong> : ensemble de cellules de même type (ex : tissu musculaire, épithélium)</div>
+      <div class="notion"><strong>Organe</strong> : ensemble de tissus assurant une fonction (ex : cœur, foie)</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem;">
+    <div class="card-title">🔄 Division cellulaire — la mitose</div>
+    <div class="grid2">
+      <div>
+        <div class="notion"><strong>Mitose</strong> : division qui produit 2 cellules filles génétiquement identiques à la cellule mère</div>
+        <div class="notion">Assure la <strong>croissance</strong> et le <strong>renouvellement cellulaire</strong></div>
+        <div class="notion">Chaque cellule fille reçoit le même nombre de chromosomes (2n)</div>
+      </div>
+      <div>
+        <div class="notion"><strong>Cycle cellulaire</strong> : interphase (croissance + réplication ADN) → mitose → cytocinèse</div>
+        <div class="notion"><strong>Réplication</strong> : duplication de l'ADN avant la division, assurant la fidélité de transmission</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-success">
+    <strong>Schéma clé à maîtriser :</strong> Légender une cellule eucaryote animale et végétale avec ses principaux organites. Savoir distinguer les deux types (présence/absence de chloroplastes, vacuole, paroi).
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔗 Lien direct avec la Première spécialité</div>
+    <div class="tags">
+      <span class="tag tag-green">Expression du génome (transcription/traduction)</span>
+      <span class="tag tag-purple">Méiose : formation des gamètes</span>
+      <span class="tag tag-red">Immunologie : cellules B, T, phagocytes</span>
+      <span class="tag tag-blue">Mutations cellulaires et cancer</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FICHE 2 : MÉTABOLISME ===== -->
+<div class="fiche" id="fiche-metabolisme">
+  <div class="fiche-header" style="background:#EEF4FB; color:#1A4A6B;">
+    <div class="badge" style="background:#1A4A6B; color:#EEF4FB;">Thème 1 · Énergie cellulaire</div>
+    <div class="fiche-title" style="color:#0D2E44;">Le métabolisme des cellules</div>
+    <div class="fiche-sub">Respiration, photosynthèse, fermentation — base pour les cycles biogéochimiques en Première</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">⚡ Respiration cellulaire</div>
+      <div class="notion"><strong>Réactifs</strong> : glucose + dioxygène (O₂)</div>
+      <div class="notion"><strong>Produits</strong> : CO₂ + eau + énergie (ATP)</div>
+      <div class="notion"><strong>Lieu</strong> : cytoplasme + mitochondries</div>
+      <div class="notion"><strong>ATP</strong> : molécule universelle de transfert d'énergie dans la cellule</div>
+      <div class="notion">Réaction aérobie (nécessite O₂) — très rentable en énergie</div>
+    </div>
+    <div class="card">
+      <div class="card-title">☀️ Photosynthèse</div>
+      <div class="notion"><strong>Réactifs</strong> : CO₂ + eau + énergie lumineuse</div>
+      <div class="notion"><strong>Produits</strong> : glucose + O₂</div>
+      <div class="notion"><strong>Lieu</strong> : chloroplastes (cellules végétales et algues)</div>
+      <div class="notion"><strong>Chlorophylle</strong> : pigment qui absorbe la lumière (surtout rouge et bleu)</div>
+      <div class="notion">Réaction inverse de la respiration — stocke l'énergie solaire sous forme chimique</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">🧪 Fermentation</div>
+      <div class="notion">Dégradation du glucose <strong>sans dioxygène</strong> (voie anaérobie)</div>
+      <div class="notion"><strong>Fermentation lactique</strong> : glucose → acide lactique<br><em>Ex : contraction musculaire intense, yaourt</em></div>
+      <div class="notion"><strong>Fermentation alcoolique</strong> : glucose → éthanol + CO₂<br><em>Ex : levures, boulangerie, vinification</em></div>
+      <div class="notion">Beaucoup moins rentable en ATP que la respiration</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🌱 Autotrophie & Hétérotrophie</div>
+      <div class="notion"><strong>Autotrophe</strong> : fabrique sa matière organique à partir de matière minérale (CO₂, eau, sels minéraux)</div>
+      <div class="notion"><strong>Hétérotrophe</strong> : dépend de matière organique préexistante (consomme d'autres êtres vivants)</div>
+      <div class="notion"><strong>Producteur primaire</strong> : organisme autotrophe à la base des chaînes alimentaires</div>
+      <div class="notion"><strong>Consommateur</strong> : organisme hétérotrophe (herbivore, carnivore, détritivore)</div>
+    </div>
+  </div>
+
+  <div class="alert alert-warning">
+    <strong>Erreur fréquente :</strong> les plantes effectuent la photosynthèse ET la respiration en permanence. La nuit (pas de lumière), seule la respiration a lieu. Le bilan net de la photosynthèse est positif seulement si la lumière est suffisante.
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔗 Lien direct avec la Première spécialité</div>
+    <div class="tags">
+      <span class="tag tag-green">Cycle du carbone et effet de serre</span>
+      <span class="tag tag-blue">Flux de matière dans les écosystèmes</span>
+      <span class="tag tag-amber">Services écosystémiques</span>
+      <span class="tag tag-red">Agrosystèmes et production de biomasse</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FICHE 3 : BIODIVERSITÉ ===== -->
+<div class="fiche" id="fiche-biodiversite">
+  <div class="fiche-header" style="background:#F0EEF8; color:#4A3B8C;">
+    <div class="badge" style="background:#4A3B8C; color:#F0EEF8;">Thème 1 · Biodiversité & Évolution</div>
+    <div class="fiche-title" style="color:#2A2060;">Les échelles de la biodiversité<br>& mécanismes de l'évolution</div>
+    <div class="fiche-sub">Classification du vivant, parentés évolutives, bases pour la génétique des populations en Première</div>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem;">
+    <div class="card-title">🌍 Les trois niveaux de biodiversité</div>
+    <div class="grid3">
+      <div class="mini-card">
+        <div class="mini-card-title">Diversité des espèces</div>
+        <div class="mini-card-sub">Variété des espèces dans un milieu ou un écosystème</div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-title">Diversité génétique</div>
+        <div class="mini-card-sub">Variété des allèles au sein d'une même espèce</div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-title">Diversité des écosystèmes</div>
+        <div class="mini-card-sub">Variété des milieux et des communautés biologiques</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">🌳 Classification phylogénétique</div>
+      <div class="notion"><strong>Caractère dérivé partagé</strong> : caractère présent chez un ancêtre commun et tous ses descendants</div>
+      <div class="notion"><strong>Clade</strong> (groupe monophylétique) : un ancêtre + tous ses descendants</div>
+      <div class="notion"><strong>Homologie</strong> : même origine embryologique, fonctions différentes<br><em>Ex : aile de chauve-souris / bras humain</em></div>
+      <div class="notion"><strong>Analogie</strong> : même fonction, origines différentes<br><em>Ex : aile d'oiseau / aile d'insecte</em></div>
+      <div class="notion"><strong>Arbre phylogénétique</strong> : représentation des relations de parenté entre espèces</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🔬 Mécanismes de l'évolution</div>
+      <div class="notion"><strong>Mutation</strong> : modification aléatoire de la séquence d'ADN → source de nouveaux allèles</div>
+      <div class="notion"><strong>Sélection naturelle</strong> : les individus les mieux adaptés à leur milieu survivent et se reproduisent davantage</div>
+      <div class="notion"><strong>Dérive génétique</strong> : variation aléatoire des fréquences alléliques (surtout dans les petites populations)</div>
+      <div class="notion"><strong>Spéciation</strong> : formation de nouvelles espèces par isolement reproductif (géographique ou génétique)</div>
+      <div class="notion">L'évolution ne se dirige pas vers un « but » — elle n'est pas téléologique</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem;">
+    <div class="card-title">💞 Sélection sexuelle (programme seconde)</div>
+    <div class="grid2">
+      <div>
+        <div class="notion">Sélection de traits qui augmentent le <strong>succès reproducteur</strong>, même s'ils diminuent la survie</div>
+        <div class="notion"><strong>Compétition intra-sexuelle</strong> : entre individus du même sexe (combats, parades)</div>
+      </div>
+      <div>
+        <div class="notion"><strong>Choix du partenaire</strong> : préférence pour des traits indicateurs de bonne santé génétique</div>
+        <div class="notion"><em>Ex : queue du paon, chant des oiseaux, coloration des poissons</em></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-purple">
+    <strong>À retenir :</strong> La biodiversité actuelle est le résultat de milliards d'années d'évolution. La 6ème extinction de masse actuelle est d'origine anthropique — contexte des enjeux de la Première spécialité.
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔗 Lien direct avec la Première spécialité</div>
+    <div class="tags">
+      <span class="tag tag-purple">Génétique des populations & Hardy-Weinberg</span>
+      <span class="tag tag-green">Enjeux de la biodiversité en crise</span>
+      <span class="tag tag-amber">Coévolution & sélection artificielle</span>
+      <span class="tag tag-blue">Transferts génétiques horizontaux</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FICHE 4 : GÉNÉTIQUE ===== -->
+<div class="fiche" id="fiche-genetique">
+  <div class="fiche-header" style="background:#FBF3EE; color:#6B4A1A;">
+    <div class="badge" style="background:#6B4A1A; color:#FBF3EE;">Thème 1 · Génétique moléculaire</div>
+    <div class="fiche-title" style="color:#3D2800;">ADN, gènes et expression<br>du patrimoine génétique</div>
+    <div class="fiche-sub">Socle indispensable pour toute la génétique de Première (méiose, transcription, mutations)</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">🧬 Structure de l'ADN</div>
+      <div class="notion"><strong>ADN</strong> : double hélice formée de deux brins de nucléotides antiparallèles</div>
+      <div class="notion"><strong>Nucléotide</strong> : unité de base = phosphate + sucre (désoxyribose) + base azotée</div>
+      <div class="notion"><strong>Bases azotées</strong> : A (adénine), T (thymine), G (guanine), C (cytosine) — A s'apparie toujours avec T, G avec C</div>
+      <div class="notion"><strong>Gène</strong> : séquence d'ADN portant l'information pour la synthèse d'une protéine</div>
+      <div class="notion"><strong>Chromosome</strong> : molécule d'ADN enroulée autour de protéines histones</div>
+      <div class="notion"><strong>Caryotype</strong> : ensemble des chromosomes d'une cellule (46 chromosomes chez l'humain)</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🔬 Allèles et hérédité</div>
+      <div class="notion"><strong>Allèle</strong> : version différente d'un même gène, occupant le même locus sur les chromosomes homologues</div>
+      <div class="notion"><strong>Homozygote</strong> : deux allèles identiques pour un gène donné (AA ou aa)</div>
+      <div class="notion"><strong>Hétérozygote</strong> : deux allèles différents pour un gène donné (Aa)</div>
+      <div class="notion"><strong>Allèle dominant</strong> : s'exprime même à l'état hétérozygote (noté en majuscule)</div>
+      <div class="notion"><strong>Allèle récessif</strong> : ne s'exprime qu'à l'état homozygote (noté en minuscule)</div>
+      <div class="notion"><strong>Locus</strong> : position précise d'un gène sur un chromosome</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem;">
+    <div class="card-title">📊 Génotype, phénotype et mutations</div>
+    <div class="grid2">
+      <div>
+        <div class="notion"><strong>Génotype</strong> : ensemble des allèles d'un individu (information génétique)</div>
+        <div class="notion"><strong>Phénotype</strong> : ensemble des caractères observables = f(génotype + environnement)</div>
+        <div class="notion">L'environnement peut modifier l'expression du génotype sans modifier l'ADN</div>
+      </div>
+      <div>
+        <div class="notion"><strong>Mutation</strong> : modification accidentelle ou induite de la séquence d'ADN</div>
+        <div class="notion">Peut être <strong>neutre</strong> (sans effet), <strong>délétère</strong> (handicap) ou <strong>avantageuse</strong> (rare)</div>
+        <div class="notion">Source principale de <strong>diversité génétique</strong> au sein des espèces</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-warning">
+    <strong>Erreur fréquente :</strong> Ne pas confondre <em>gène</em> (séquence d'ADN), <em>allèle</em> (version d'un gène), <em>chromosome</em> (molécule d'ADN entière) et <em>caractère</em> (trait observable).
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔗 Lien direct avec la Première spécialité</div>
+    <div class="tags">
+      <span class="tag tag-amber">Méiose et brassage génétique (crossing-over)</span>
+      <span class="tag tag-purple">Transcription (ADN → ARNm) et traduction</span>
+      <span class="tag tag-red">Mutations somatiques et cancer</span>
+      <span class="tag tag-green">Génétique des populations (fréquences alléliques)</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FICHE 5 : GÉOLOGIE ===== -->
+<div class="fiche" id="fiche-geologie">
+  <div class="fiche-header" style="background:#F8EEEE; color:#8C3B2A;">
+    <div class="badge" style="background:#8C3B2A; color:#F8EEEE;">Thème 2 · Géologie & Sols</div>
+    <div class="fiche-title" style="color:#4A1A10;">Érosion, sédimentation,<br>sols et agrosystèmes</div>
+    <div class="fiche-sub">Dynamique de surface, cycles de la matière, ressources naturelles</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">⛰️ Érosion et sédimentation</div>
+      <div class="notion"><strong>Érosion</strong> : désagrégation des roches par agents physiques (gel, variations thermiques) et chimiques (eau, acides)</div>
+      <div class="notion"><strong>Altération</strong> : transformation chimique des minéraux en surface (ex : feldspaths → argiles + ions)</div>
+      <div class="notion"><strong>Transport</strong> : déplacement des particules érodées par l'eau, le vent, la glace</div>
+      <div class="notion"><strong>Sédimentation</strong> : dépôt des particules transportées — tri par taille selon la vitesse du courant</div>
+      <div class="notion"><strong>Diagenèse</strong> : transformation de sédiments en roches sédimentaires par compaction et cimentation</div>
+      <div class="notion"><strong>Principe de superposition</strong> : les couches les plus anciennes sont en bas dans une série stratigraphique non perturbée</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🌱 Les sols</div>
+      <div class="notion"><strong>Sol</strong> : couche superficielle issue de l'altération de la roche-mère + matière organique + êtres vivants</div>
+      <div class="notion"><strong>Humus</strong> : matière organique décomposée, source de nutriments pour les plantes</div>
+      <div class="notion"><strong>Décomposeurs</strong> : bactéries et champignons qui minéralisent la matière organique</div>
+      <div class="notion"><strong>Profil pédologique</strong> : succession d'horizons (O : litière → A : humus → B : altération → C : roche-mère)</div>
+      <div class="notion">Formation d'un sol : processus <strong>très lent</strong> (1 cm/siècle environ) → ressource non renouvelable</div>
+      <div class="notion">La biodiversité des sols (vers, bactéries, champignons) est essentielle à sa fertilité</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem;">
+    <div class="card-title">🌾 Agrosystèmes et production de biomasse</div>
+    <div class="grid2">
+      <div>
+        <div class="notion"><strong>Agrosystème</strong> : écosystème géré par l'homme pour produire des aliments ou des matériaux</div>
+        <div class="notion"><strong>Biomasse</strong> : quantité de matière organique produite par unité de surface et de temps</div>
+        <div class="notion"><strong>Intrants</strong> : tout ce qui est apporté (engrais, pesticides, eau d'irrigation, énergie)</div>
+        <div class="notion"><strong>Extrants</strong> : tout ce qui sort (récolte, ruissellement, émissions de GES)</div>
+      </div>
+      <div>
+        <div class="notion"><strong>Fertilisants</strong> : apports minéraux compensant les exports de nutriments par la récolte</div>
+        <div class="notion"><strong>Agriculture durable</strong> : optimiser la production tout en préservant les ressources (sol, eau, biodiversité)</div>
+        <div class="notion">Un agrosystème simplifié a une <strong>biodiversité réduite</strong> et dépend fortement des intrants</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-info">
+    <strong>Lien avec la Première :</strong> Les cycles biogéochimiques (carbone, azote) vus en Première spécialité s'appuient directement sur les notions de sol, de décomposeurs et d'agrosystèmes acquises en Seconde.
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔗 Lien direct avec la Première spécialité</div>
+    <div class="tags">
+      <span class="tag tag-green">Cycle du carbone atmosphérique</span>
+      <span class="tag tag-blue">Services écosystémiques des sols</span>
+      <span class="tag tag-amber">Agriculture et enjeux contemporains</span>
+      <span class="tag tag-red">Ingénierie écologique</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FICHE 6 : CORPS HUMAIN ===== -->
+<div class="fiche" id="fiche-corps">
+  <div class="fiche-header" style="background:#EEF3EE; color:#2D5A27;">
+    <div class="badge" style="background:#1A4A6B; color:#EEF4FB;">Thème 3 · Corps humain & Santé</div>
+    <div class="fiche-title" style="color:#1A1814;">Reproduction, agents pathogènes<br>& microbiote humain</div>
+    <div class="fiche-sub">Bases pour l'immunologie, la physiologie et la génétique en Première spécialité</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">👶 Reproduction humaine</div>
+      <div class="notion"><strong>Gamètes</strong> : cellules reproductrices haploïdes (n = 23 chromosomes) — spermatozoïde et ovocyte</div>
+      <div class="notion"><strong>Méiose</strong> : division réductrice qui produit les gamètes à partir de cellules diploïdes (2n → n)</div>
+      <div class="notion"><strong>Fécondation</strong> : fusion des deux gamètes → zygote diploïde (2n = 46 chromosomes)</div>
+      <div class="notion"><strong>Développement embryonnaire</strong> : segmentation → implantation dans l'utérus</div>
+      <div class="notion"><strong>Puberté</strong> : maturation des organes reproducteurs sous contrôle hormonal (axe hypothalamo-hypophysaire)</div>
+      <div class="notion"><strong>Hormones sexuelles</strong> : testostérone (testicules), œstrogènes et progestérone (ovaires)</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🦠 Agents pathogènes</div>
+      <div class="notion"><strong>Virus</strong> : parasite intracellulaire obligatoire (acide nucléique + capside ± enveloppe) — ne peut se reproduire que dans une cellule hôte</div>
+      <div class="notion"><strong>Bactérie pathogène</strong> : cellule procaryote produisant des toxines ou envahissant les tissus</div>
+      <div class="notion"><strong>Parasite</strong> : organisme eucaryote vivant aux dépens d'un hôte (ex : Plasmodium → paludisme)</div>
+      <div class="notion"><strong>Vecteur</strong> : organisme transmettant le pathogène sans être lui-même malade (ex : moustique Anopheles)</div>
+      <div class="notion"><strong>Maladies vectorielles</strong> : paludisme, dengue, maladie de Lyme, chikungunya</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem;">
+    <div class="card-title">🧫 Microbiote humain</div>
+    <div class="grid2">
+      <div>
+        <div class="notion"><strong>Microbiote</strong> : ensemble des micro-organismes (bactéries, virus, champignons) vivant en symbiose dans et sur l'organisme</div>
+        <div class="notion"><strong>Microbiote intestinal</strong> : le plus dense (≈ 10¹³ bactéries, > 1000 espèces)</div>
+        <div class="notion">Rôles : digestion de fibres, synthèse de vitamines, protection contre les pathogènes</div>
+      </div>
+      <div>
+        <div class="notion">Le microbiote joue un rôle clé dans la <strong>maturation du système immunitaire</strong></div>
+        <div class="notion"><strong>Dysbiose</strong> : déséquilibre du microbiote, associé à des maladies (obésité, maladies inflammatoires, allergies)</div>
+        <div class="notion">Le microbiote est influencé par l'alimentation, les antibiotiques et le mode de vie</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-info">
+    <strong>Procréation et plaisir :</strong> Le programme de Seconde aborde aussi la sexualité, la contraception et les IST dans une perspective de santé publique et d'éducation à la vie affective.
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔗 Lien direct avec la Première spécialité</div>
+    <div class="tags">
+      <span class="tag tag-red">Immunité innée et adaptative (réaction inflammatoire)</span>
+      <span class="tag tag-blue">Vaccination et mémoire immunitaire</span>
+      <span class="tag tag-amber">Résistance aux antibiotiques (mutations bactériennes)</span>
+      <span class="tag tag-purple">Méiose : brassage génétique et formation des gamètes</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FICHE 7 : PONT ===== -->
+<div class="fiche" id="fiche-pont">
+  <div class="fiche-header" style="background:#F1EFE8; color:#1A1814;">
+    <div class="badge" style="background:#444441; color:#F1EFE8;">Orientation · Bilan</div>
+    <div class="fiche-title">Du programme de Seconde<br>vers la spécialité de Première</div>
+    <div class="fiche-sub">Les 3 grands thèmes de Première et ce qu'il faut maîtriser en Seconde pour bien démarrer</div>
+  </div>
+
+  <div class="pont-section">
+    <div class="pont-header" style="background:#EEF3EE; color:#2D5A27;">
+      🧬 Thème A — Transmission, variation et expression du patrimoine génétique
+    </div>
+    <div class="pont-body">
+      <div class="pont-col">
+        <div class="pont-col-title">Prérequis de Seconde à maîtriser</div>
+        <div class="pont-item">Structure de l'ADN (nucléotides, double hélice, appariement A-T / G-C)</div>
+        <div class="pont-item">Définitions : gène, allèle, locus, mutation</div>
+        <div class="pont-item">Génotype / phénotype / dominance-récessivité</div>
+        <div class="pont-item">Mitose : multiplication à l'identique (2n → 2n)</div>
+        <div class="pont-item">Notion de gamète et de fécondation</div>
+      </div>
+      <div class="pont-col">
+        <div class="pont-col-title">Nouveautés introduites en Première</div>
+        <div class="pont-item">Méiose et brassage génétique (inter- et intrachromosomique)</div>
+        <div class="pont-item">Transcription (ADN → ARNm) et traduction (ARNm → protéine)</div>
+        <div class="pont-item">Mutations et cancer (oncogènes, gènes suppresseurs)</div>
+        <div class="pont-item">Génétique des populations (Hardy-Weinberg, dérive génétique)</div>
+        <div class="pont-item">Transferts génétiques horizontaux (bactéries)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pont-section">
+    <div class="pont-header" style="background:#EEF4FB; color:#1A4A6B;">
+      🌍 Thème B — Enjeux contemporains de la planète
+    </div>
+    <div class="pont-body">
+      <div class="pont-col">
+        <div class="pont-col-title">Prérequis de Seconde à maîtriser</div>
+        <div class="pont-item">Trois niveaux de biodiversité (espèces, génétique, écosystèmes)</div>
+        <div class="pont-item">Mécanismes de l'évolution (mutation, sélection naturelle, dérive)</div>
+        <div class="pont-item">Photosynthèse et cycle de la matière organique</div>
+        <div class="pont-item">Agrosystèmes, sols et décomposeurs</div>
+        <div class="pont-item">Autotrophie / hétérotrophie / chaînes trophiques</div>
+      </div>
+      <div class="pont-col">
+        <div class="pont-col-title">Nouveautés introduites en Première</div>
+        <div class="pont-item">Écosystèmes : interactions dynamiques et services écosystémiques</div>
+        <div class="pont-item">Cycle du carbone et effet de serre anthropique</div>
+        <div class="pont-item">Coévolution et sélection artificielle (plantes cultivées)</div>
+        <div class="pont-item">Ingénierie écologique : restauration d'écosystèmes</div>
+        <div class="pont-item">Politiques de préservation de la biodiversité</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pont-section">
+    <div class="pont-header" style="background:#F8EEEE; color:#8C3B2A;">
+      🫀 Thème C — Corps humain et santé
+    </div>
+    <div class="pont-body">
+      <div class="pont-col">
+        <div class="pont-col-title">Prérequis de Seconde à maîtriser</div>
+        <div class="pont-item">Nature des agents pathogènes (virus, bactéries, parasites)</div>
+        <div class="pont-item">Maladies vectorielles et modes de transmission</div>
+        <div class="pont-item">Microbiote humain et rôle dans la santé</div>
+        <div class="pont-item">Hormones sexuelles et puberté</div>
+        <div class="pont-item">Notion de gamètes et de fécondation</div>
+      </div>
+      <div class="pont-col">
+        <div class="pont-col-title">Nouveautés introduites en Première</div>
+        <div class="pont-item">Immunité innée : réaction inflammatoire, phagocytose</div>
+        <div class="pont-item">Immunité adaptative : lymphocytes B et T, anticorps</div>
+        <div class="pont-item">Vaccination et mémoire immunitaire</div>
+        <div class="pont-item">Résistance aux antibiotiques (sélection par mutation)</div>
+        <div class="pont-item">Régulation nerveuse et hormonale de l'organisme</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-success" style="margin-top:1.5rem;">
+    <strong>✓ Conseil pour préparer la Première spécialité :</strong> Maîtriser la structure de l'ADN, les mécanismes de l'évolution, les niveaux de biodiversité et la nature des agents pathogènes garantit un démarrage solide. Ces notions sont directement réinvesties dès les premières semaines de Première.
+  </div>
+</div>
+
+</main>
+
+<footer>
+  Fiches de révision SVT — Seconde · Programme officiel BO n°1 du 22 janvier 2019 · Préparation à la spécialité SVT Première
+</footer>
+
+<script>
+function showFiche(id, btn) {
+  document.querySelectorAll('.fiche').forEach(f => f.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('fiche-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
